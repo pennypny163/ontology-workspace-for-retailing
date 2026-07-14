@@ -12,6 +12,7 @@ import AssetDrawer from './components/AssetDrawer';
 import { ObjectListItem } from './services/api';
 
 const App: React.FC = () => {
+  const hasConfiguredBackend = Boolean(import.meta.env.VITE_API_BASE_URL);
   const [activeSection, setActiveSection] = useState<SectionId>('overview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState<ObjectListItem | null>(null);
@@ -52,8 +53,8 @@ const App: React.FC = () => {
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 text-xs text-gray-500">
-                <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>数据库已连接</span>
+                <div className={`w-2 h-2 rounded-full ${hasConfiguredBackend ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+                <span>{hasConfiguredBackend ? '后端已配置' : '静态演示模式'}</span>
               </div>
               <div className="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">
                 SC

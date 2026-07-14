@@ -93,3 +93,15 @@ docker compose up --build
 - 前端通过 `vite.config.ts` 的代理配置，将 `/api` 请求转发到 `http://localhost:8000`
 - 后端在首次启动时会自动创建缺失表结构
 - 如果需要重建数据库，可先删除本地数据库，然后重新创建
+
+## GitHub Pages 演示与真实后端
+
+Pages 构建会运行 `npm run export:demo`，从 `ontology.db` 导出静态图谱快照。若数据库为空，导出器会使用 `db/demo_seed.sql` 生成作品集演示数据。图谱优先请求真实 API；请求失败时自动切换到静态快照，搜索、筛选、缩放和节点详情仍可使用。
+
+部署真实 FastAPI 后端后，在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 中新增：
+
+```text
+VITE_API_BASE_URL=https://你的后端域名/api
+```
+
+重新运行 Pages 工作流即可优先使用实时后端；后端不可用时仍会自动降级为演示数据。后端需允许 Pages 域名的 CORS 请求。

@@ -1,0 +1,2574 @@
+{
+  "generated_from": "ontology.db",
+  "graph": {
+    "nodes": [
+      {
+        "id": "obj-1",
+        "objectId": 1,
+        "label": "大型连锁商超",
+        "type": "industry",
+        "typeName": "零售业态",
+        "color": "#4f46e5",
+        "icon": "Building2",
+        "status": "published",
+        "tags": [
+          "连锁零售",
+          "多门店"
+        ],
+        "ai_confidence": 96.0,
+        "short_description": "覆盖多区域、多门店的综合零售集团"
+      },
+      {
+        "id": "obj-2",
+        "objectId": 2,
+        "label": "便利店网络",
+        "type": "industry",
+        "typeName": "零售业态",
+        "color": "#4f46e5",
+        "icon": "Building2",
+        "status": "reviewed",
+        "tags": [
+          "便利店",
+          "高频消费"
+        ],
+        "ai_confidence": 91.0,
+        "short_description": "高频、小店型、密集网点的便利零售"
+      },
+      {
+        "id": "obj-3",
+        "objectId": 3,
+        "label": "促销活动智能运营",
+        "type": "scenario",
+        "typeName": "业务场景",
+        "color": "#7c3aed",
+        "icon": "ShoppingCart",
+        "status": "published",
+        "tags": [
+          "营销",
+          "促销"
+        ],
+        "ai_confidence": 94.0,
+        "short_description": "从活动策划到门店执行的闭环管理"
+      },
+      {
+        "id": "obj-4",
+        "objectId": 4,
+        "label": "智能补货与缺货预警",
+        "type": "scenario",
+        "typeName": "业务场景",
+        "color": "#7c3aed",
+        "icon": "ShoppingCart",
+        "status": "published",
+        "tags": [
+          "供应链",
+          "补货"
+        ],
+        "ai_confidence": 93.0,
+        "short_description": "预测需求并生成门店补货建议"
+      },
+      {
+        "id": "obj-5",
+        "objectId": 5,
+        "label": "门店巡检 Copilot",
+        "type": "scenario",
+        "typeName": "业务场景",
+        "color": "#7c3aed",
+        "icon": "ShoppingCart",
+        "status": "published",
+        "tags": [
+          "门店运营",
+          "巡检"
+        ],
+        "ai_confidence": 92.0,
+        "short_description": "辅助店长完成标准化巡检与整改"
+      },
+      {
+        "id": "obj-6",
+        "objectId": 6,
+        "label": "营销运营经理",
+        "type": "persona",
+        "typeName": "用户角色",
+        "color": "#2563eb",
+        "icon": "Users",
+        "status": "published",
+        "tags": [
+          "总部",
+          "营销"
+        ],
+        "ai_confidence": 95.0,
+        "short_description": "负责活动策略、资源配置与复盘"
+      },
+      {
+        "id": "obj-7",
+        "objectId": 7,
+        "label": "门店店长",
+        "type": "persona",
+        "typeName": "用户角色",
+        "color": "#2563eb",
+        "icon": "Users",
+        "status": "published",
+        "tags": [
+          "门店",
+          "管理"
+        ],
+        "ai_confidence": 97.0,
+        "short_description": "负责单店经营和现场执行"
+      },
+      {
+        "id": "obj-8",
+        "objectId": 8,
+        "label": "供应链计划员",
+        "type": "persona",
+        "typeName": "用户角色",
+        "color": "#2563eb",
+        "icon": "Users",
+        "status": "reviewed",
+        "tags": [
+          "供应链",
+          "计划"
+        ],
+        "ai_confidence": 90.0,
+        "short_description": "负责需求预测、库存和补货计划"
+      },
+      {
+        "id": "obj-9",
+        "objectId": 9,
+        "label": "跨区域活动执行不一致",
+        "type": "pain_point",
+        "typeName": "业务痛点",
+        "color": "#dc2626",
+        "icon": "AlertTriangle",
+        "status": "published",
+        "tags": [
+          "执行",
+          "一致性"
+        ],
+        "ai_confidence": 94.0,
+        "short_description": "不同门店对活动标准理解和执行存在偏差"
+      },
+      {
+        "id": "obj-10",
+        "objectId": 10,
+        "label": "畅销品缺货与库存积压并存",
+        "type": "pain_point",
+        "typeName": "业务痛点",
+        "color": "#dc2626",
+        "icon": "AlertTriangle",
+        "status": "published",
+        "tags": [
+          "库存",
+          "预测"
+        ],
+        "ai_confidence": 96.0,
+        "short_description": "人工补货难以响应需求波动"
+      },
+      {
+        "id": "obj-11",
+        "objectId": 11,
+        "label": "巡检问题整改闭环慢",
+        "type": "pain_point",
+        "typeName": "业务痛点",
+        "color": "#dc2626",
+        "icon": "AlertTriangle",
+        "status": "reviewed",
+        "tags": [
+          "巡检",
+          "整改"
+        ],
+        "ai_confidence": 89.0,
+        "short_description": "问题发现、派单和复核分散在多个渠道"
+      },
+      {
+        "id": "obj-12",
+        "objectId": 12,
+        "label": "活动任务编排引擎",
+        "type": "capability",
+        "typeName": "能力模块",
+        "color": "#059669",
+        "icon": "Cpu",
+        "status": "published",
+        "tags": [
+          "工作流",
+          "任务"
+        ],
+        "ai_confidence": 93.0,
+        "short_description": "把营销方案转换为可执行门店任务"
+      },
+      {
+        "id": "obj-13",
+        "objectId": 13,
+        "label": "需求预测与补货推荐",
+        "type": "capability",
+        "typeName": "能力模块",
+        "color": "#059669",
+        "icon": "Cpu",
+        "status": "published",
+        "tags": [
+          "预测",
+          "推荐"
+        ],
+        "ai_confidence": 95.0,
+        "short_description": "生成 SKU×门店粒度的需求预测和建议"
+      },
+      {
+        "id": "obj-14",
+        "objectId": 14,
+        "label": "视觉巡检识别",
+        "type": "capability",
+        "typeName": "能力模块",
+        "color": "#059669",
+        "icon": "Cpu",
+        "status": "reviewed",
+        "tags": [
+          "视觉AI",
+          "巡检"
+        ],
+        "ai_confidence": 88.0,
+        "short_description": "从门店照片识别陈列和运营异常"
+      },
+      {
+        "id": "obj-15",
+        "objectId": 15,
+        "label": "门店与商品主数据",
+        "type": "data_asset",
+        "typeName": "数据资产",
+        "color": "#0891b2",
+        "icon": "Database",
+        "status": "published",
+        "tags": [
+          "主数据",
+          "SKU"
+        ],
+        "ai_confidence": 98.0,
+        "short_description": "统一门店、SKU、品类和组织层级"
+      },
+      {
+        "id": "obj-16",
+        "objectId": 16,
+        "label": "销售库存事件流",
+        "type": "data_asset",
+        "typeName": "数据资产",
+        "color": "#0891b2",
+        "icon": "Database",
+        "status": "published",
+        "tags": [
+          "POS",
+          "库存"
+        ],
+        "ai_confidence": 96.0,
+        "short_description": "沉淀 POS 销售、库存变化和到货记录"
+      },
+      {
+        "id": "obj-17",
+        "objectId": 17,
+        "label": "活动执行达标率",
+        "type": "kpi",
+        "typeName": "业务指标",
+        "color": "#16a34a",
+        "icon": "BarChart3",
+        "status": "published",
+        "tags": [
+          "执行",
+          "KPI"
+        ],
+        "ai_confidence": 99.0,
+        "short_description": "按时且符合标准的门店任务占比"
+      },
+      {
+        "id": "obj-18",
+        "objectId": 18,
+        "label": "缺货率",
+        "type": "kpi",
+        "typeName": "业务指标",
+        "color": "#16a34a",
+        "icon": "BarChart3",
+        "status": "published",
+        "tags": [
+          "库存",
+          "KPI"
+        ],
+        "ai_confidence": 99.0,
+        "short_description": "缺货 SKU 数占在售 SKU 数的比例"
+      },
+      {
+        "id": "obj-19",
+        "objectId": 19,
+        "label": "平均整改周期",
+        "type": "kpi",
+        "typeName": "业务指标",
+        "color": "#16a34a",
+        "icon": "BarChart3",
+        "status": "reviewed",
+        "tags": [
+          "巡检",
+          "KPI"
+        ],
+        "ai_confidence": 97.0,
+        "short_description": "巡检问题从发现到关闭的平均时长"
+      }
+    ],
+    "edges": [
+      {
+        "id": "rel-1",
+        "relationId": 1,
+        "source": "obj-3",
+        "target": "obj-1",
+        "relation_type": "applies_to",
+        "label": "适用于",
+        "reverse_label": "包含场景",
+        "color": "#6366f1",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": "连锁商超核心营销场景",
+        "weight": 1.0
+      },
+      {
+        "id": "rel-2",
+        "relationId": 2,
+        "source": "obj-3",
+        "target": "obj-2",
+        "relation_type": "applies_to",
+        "label": "适用于",
+        "reverse_label": "包含场景",
+        "color": "#6366f1",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": "便利店同样适用",
+        "weight": 0.8
+      },
+      {
+        "id": "rel-3",
+        "relationId": 3,
+        "source": "obj-4",
+        "target": "obj-1",
+        "relation_type": "applies_to",
+        "label": "适用于",
+        "reverse_label": "包含场景",
+        "color": "#6366f1",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-4",
+        "relationId": 4,
+        "source": "obj-4",
+        "target": "obj-2",
+        "relation_type": "applies_to",
+        "label": "适用于",
+        "reverse_label": "包含场景",
+        "color": "#6366f1",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-5",
+        "relationId": 5,
+        "source": "obj-5",
+        "target": "obj-1",
+        "relation_type": "applies_to",
+        "label": "适用于",
+        "reverse_label": "包含场景",
+        "color": "#6366f1",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-6",
+        "relationId": 6,
+        "source": "obj-3",
+        "target": "obj-6",
+        "relation_type": "serves",
+        "label": "服务于",
+        "reverse_label": "使用场景",
+        "color": "#2563eb",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-7",
+        "relationId": 7,
+        "source": "obj-3",
+        "target": "obj-7",
+        "relation_type": "serves",
+        "label": "服务于",
+        "reverse_label": "使用场景",
+        "color": "#2563eb",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-8",
+        "relationId": 8,
+        "source": "obj-4",
+        "target": "obj-8",
+        "relation_type": "serves",
+        "label": "服务于",
+        "reverse_label": "使用场景",
+        "color": "#2563eb",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-9",
+        "relationId": 9,
+        "source": "obj-4",
+        "target": "obj-7",
+        "relation_type": "serves",
+        "label": "服务于",
+        "reverse_label": "使用场景",
+        "color": "#2563eb",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 0.8
+      },
+      {
+        "id": "rel-10",
+        "relationId": 10,
+        "source": "obj-5",
+        "target": "obj-7",
+        "relation_type": "serves",
+        "label": "服务于",
+        "reverse_label": "使用场景",
+        "color": "#2563eb",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-11",
+        "relationId": 11,
+        "source": "obj-3",
+        "target": "obj-9",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-12",
+        "relationId": 12,
+        "source": "obj-4",
+        "target": "obj-10",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-13",
+        "relationId": 13,
+        "source": "obj-5",
+        "target": "obj-11",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-14",
+        "relationId": 14,
+        "source": "obj-3",
+        "target": "obj-12",
+        "relation_type": "depends_on",
+        "label": "依赖",
+        "reverse_label": "支撑",
+        "color": "#059669",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-15",
+        "relationId": 15,
+        "source": "obj-4",
+        "target": "obj-13",
+        "relation_type": "depends_on",
+        "label": "依赖",
+        "reverse_label": "支撑",
+        "color": "#059669",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-16",
+        "relationId": 16,
+        "source": "obj-5",
+        "target": "obj-14",
+        "relation_type": "depends_on",
+        "label": "依赖",
+        "reverse_label": "支撑",
+        "color": "#059669",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-17",
+        "relationId": 17,
+        "source": "obj-12",
+        "target": "obj-15",
+        "relation_type": "powered_by",
+        "label": "由数据驱动",
+        "reverse_label": "驱动",
+        "color": "#0891b2",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 0.9
+      },
+      {
+        "id": "rel-18",
+        "relationId": 18,
+        "source": "obj-13",
+        "target": "obj-15",
+        "relation_type": "powered_by",
+        "label": "由数据驱动",
+        "reverse_label": "驱动",
+        "color": "#0891b2",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-19",
+        "relationId": 19,
+        "source": "obj-13",
+        "target": "obj-16",
+        "relation_type": "powered_by",
+        "label": "由数据驱动",
+        "reverse_label": "驱动",
+        "color": "#0891b2",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-20",
+        "relationId": 20,
+        "source": "obj-14",
+        "target": "obj-15",
+        "relation_type": "powered_by",
+        "label": "由数据驱动",
+        "reverse_label": "驱动",
+        "color": "#0891b2",
+        "line_style": "dashed",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 0.8
+      },
+      {
+        "id": "rel-21",
+        "relationId": 21,
+        "source": "obj-3",
+        "target": "obj-17",
+        "relation_type": "measured_by",
+        "label": "衡量指标",
+        "reverse_label": "衡量",
+        "color": "#16a34a",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-22",
+        "relationId": 22,
+        "source": "obj-4",
+        "target": "obj-18",
+        "relation_type": "measured_by",
+        "label": "衡量指标",
+        "reverse_label": "衡量",
+        "color": "#16a34a",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-23",
+        "relationId": 23,
+        "source": "obj-5",
+        "target": "obj-19",
+        "relation_type": "measured_by",
+        "label": "衡量指标",
+        "reverse_label": "衡量",
+        "color": "#16a34a",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-24",
+        "relationId": 24,
+        "source": "obj-12",
+        "target": "obj-9",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 0.9
+      },
+      {
+        "id": "rel-25",
+        "relationId": 25,
+        "source": "obj-13",
+        "target": "obj-10",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      },
+      {
+        "id": "rel-26",
+        "relationId": 26,
+        "source": "obj-14",
+        "target": "obj-11",
+        "relation_type": "solves",
+        "label": "解决",
+        "reverse_label": "被解决于",
+        "color": "#dc2626",
+        "line_style": "solid",
+        "is_schema_valid": true,
+        "remark": null,
+        "weight": 1.0
+      }
+    ],
+    "meta": {
+      "total_nodes": 19,
+      "total_edges": 26
+    }
+  },
+  "stats": {
+    "type_stats": [
+      {
+        "code": "industry",
+        "name": "零售业态",
+        "color": "#4f46e5",
+        "count": 2
+      },
+      {
+        "code": "scenario",
+        "name": "业务场景",
+        "color": "#7c3aed",
+        "count": 3
+      },
+      {
+        "code": "persona",
+        "name": "用户角色",
+        "color": "#2563eb",
+        "count": 3
+      },
+      {
+        "code": "pain_point",
+        "name": "业务痛点",
+        "color": "#dc2626",
+        "count": 3
+      },
+      {
+        "code": "capability",
+        "name": "能力模块",
+        "color": "#059669",
+        "count": 3
+      },
+      {
+        "code": "data_asset",
+        "name": "数据资产",
+        "color": "#0891b2",
+        "count": 2
+      },
+      {
+        "code": "kpi",
+        "name": "业务指标",
+        "color": "#16a34a",
+        "count": 3
+      }
+    ],
+    "status_stats": [
+      {
+        "status": "published",
+        "count": 14
+      },
+      {
+        "status": "reviewed",
+        "count": 5
+      }
+    ],
+    "relation_stats": [
+      {
+        "code": "applies_to",
+        "name": "适用于",
+        "color": "#6366f1",
+        "count": 5
+      },
+      {
+        "code": "serves",
+        "name": "服务于",
+        "color": "#2563eb",
+        "count": 5
+      },
+      {
+        "code": "solves",
+        "name": "解决",
+        "color": "#dc2626",
+        "count": 6
+      },
+      {
+        "code": "depends_on",
+        "name": "依赖",
+        "color": "#059669",
+        "count": 3
+      },
+      {
+        "code": "powered_by",
+        "name": "由数据驱动",
+        "color": "#0891b2",
+        "count": 4
+      },
+      {
+        "code": "measured_by",
+        "name": "衡量指标",
+        "color": "#16a34a",
+        "count": 3
+      }
+    ],
+    "total_nodes": 19,
+    "total_edges": 26
+  },
+  "relationTypes": [
+    {
+      "id": 1,
+      "code": "applies_to",
+      "name_zh": "适用于",
+      "name_en": "applies_to",
+      "reverse_name_zh": "包含场景",
+      "description": "场景适用的零售业态",
+      "is_directed": 1,
+      "color": "#6366f1",
+      "line_style": "solid",
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "code": "serves",
+      "name_zh": "服务于",
+      "name_en": "serves",
+      "reverse_name_zh": "使用场景",
+      "description": "场景服务的角色",
+      "is_directed": 1,
+      "color": "#2563eb",
+      "line_style": "solid",
+      "display_order": 2
+    },
+    {
+      "id": 3,
+      "code": "solves",
+      "name_zh": "解决",
+      "name_en": "solves",
+      "reverse_name_zh": "被解决于",
+      "description": "场景或能力解决的痛点",
+      "is_directed": 1,
+      "color": "#dc2626",
+      "line_style": "solid",
+      "display_order": 3
+    },
+    {
+      "id": 4,
+      "code": "depends_on",
+      "name_zh": "依赖",
+      "name_en": "depends_on",
+      "reverse_name_zh": "支撑",
+      "description": "场景依赖的能力或数据",
+      "is_directed": 1,
+      "color": "#059669",
+      "line_style": "dashed",
+      "display_order": 4
+    },
+    {
+      "id": 5,
+      "code": "powered_by",
+      "name_zh": "由数据驱动",
+      "name_en": "powered_by",
+      "reverse_name_zh": "驱动",
+      "description": "能力所依赖的数据资产",
+      "is_directed": 1,
+      "color": "#0891b2",
+      "line_style": "dashed",
+      "display_order": 5
+    },
+    {
+      "id": 6,
+      "code": "measured_by",
+      "name_zh": "衡量指标",
+      "name_en": "measured_by",
+      "reverse_name_zh": "衡量",
+      "description": "场景对应的业务指标",
+      "is_directed": 1,
+      "color": "#16a34a",
+      "line_style": "solid",
+      "display_order": 6
+    }
+  ],
+  "objectDetails": {
+    "1": {
+      "id": 1,
+      "object_type_code": "industry",
+      "object_type_name": "零售业态",
+      "object_type_color": "#4f46e5",
+      "name": "大型连锁商超",
+      "short_description": "覆盖多区域、多门店的综合零售集团",
+      "full_description": "具有总部—区域—门店多层组织结构，需要统一运营标准与数据口径。",
+      "status": "published",
+      "ai_confidence": 96.0,
+      "tags": [
+        "连锁零售",
+        "多门店"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 1,
+          "relation_type": "applies_to",
+          "label": "包含场景",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 3,
+          "relation_type": "applies_to",
+          "label": "包含场景",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 5,
+          "relation_type": "applies_to",
+          "label": "包含场景",
+          "source_id": 5,
+          "source_name": "门店巡检 Copilot",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "object_type_code": "industry",
+      "object_type_name": "零售业态",
+      "object_type_color": "#4f46e5",
+      "name": "便利店网络",
+      "short_description": "高频、小店型、密集网点的便利零售",
+      "full_description": "强调补货速度、单店效率和标准化执行。",
+      "status": "reviewed",
+      "ai_confidence": 91.0,
+      "tags": [
+        "便利店",
+        "高频消费"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 2,
+          "relation_type": "applies_to",
+          "label": "包含场景",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 4,
+          "relation_type": "applies_to",
+          "label": "包含场景",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "object_type_code": "scenario",
+      "object_type_name": "业务场景",
+      "object_type_color": "#7c3aed",
+      "name": "促销活动智能运营",
+      "short_description": "从活动策划到门店执行的闭环管理",
+      "full_description": "通过任务下发、执行追踪和效果复盘提升跨区域促销一致性。",
+      "status": "published",
+      "ai_confidence": 94.0,
+      "tags": [
+        "营销",
+        "促销"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 1,
+          "relation_type": "applies_to",
+          "label": "适用于",
+          "target_id": 1,
+          "target_name": "大型连锁商超",
+          "target_type": "industry",
+          "target_type_name": "零售业态",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 2,
+          "relation_type": "applies_to",
+          "label": "适用于",
+          "target_id": 2,
+          "target_name": "便利店网络",
+          "target_type": "industry",
+          "target_type_name": "零售业态",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 6,
+          "relation_type": "serves",
+          "label": "服务于",
+          "target_id": 6,
+          "target_name": "营销运营经理",
+          "target_type": "persona",
+          "target_type_name": "用户角色",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 7,
+          "relation_type": "serves",
+          "label": "服务于",
+          "target_id": 7,
+          "target_name": "门店店长",
+          "target_type": "persona",
+          "target_type_name": "用户角色",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 11,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 9,
+          "target_name": "跨区域活动执行不一致",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 14,
+          "relation_type": "depends_on",
+          "label": "依赖",
+          "target_id": 12,
+          "target_name": "活动任务编排引擎",
+          "target_type": "capability",
+          "target_type_name": "能力模块",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 21,
+          "relation_type": "measured_by",
+          "label": "衡量指标",
+          "target_id": 17,
+          "target_name": "活动执行达标率",
+          "target_type": "kpi",
+          "target_type_name": "业务指标",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": []
+    },
+    "4": {
+      "id": 4,
+      "object_type_code": "scenario",
+      "object_type_name": "业务场景",
+      "object_type_color": "#7c3aed",
+      "name": "智能补货与缺货预警",
+      "short_description": "预测需求并生成门店补货建议",
+      "full_description": "结合销售、库存和节假日信息减少缺货与积压。",
+      "status": "published",
+      "ai_confidence": 93.0,
+      "tags": [
+        "供应链",
+        "补货"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 3,
+          "relation_type": "applies_to",
+          "label": "适用于",
+          "target_id": 1,
+          "target_name": "大型连锁商超",
+          "target_type": "industry",
+          "target_type_name": "零售业态",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 4,
+          "relation_type": "applies_to",
+          "label": "适用于",
+          "target_id": 2,
+          "target_name": "便利店网络",
+          "target_type": "industry",
+          "target_type_name": "零售业态",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 8,
+          "relation_type": "serves",
+          "label": "服务于",
+          "target_id": 8,
+          "target_name": "供应链计划员",
+          "target_type": "persona",
+          "target_type_name": "用户角色",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 9,
+          "relation_type": "serves",
+          "label": "服务于",
+          "target_id": 7,
+          "target_name": "门店店长",
+          "target_type": "persona",
+          "target_type_name": "用户角色",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 12,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 10,
+          "target_name": "畅销品缺货与库存积压并存",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 15,
+          "relation_type": "depends_on",
+          "label": "依赖",
+          "target_id": 13,
+          "target_name": "需求预测与补货推荐",
+          "target_type": "capability",
+          "target_type_name": "能力模块",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 22,
+          "relation_type": "measured_by",
+          "label": "衡量指标",
+          "target_id": 18,
+          "target_name": "缺货率",
+          "target_type": "kpi",
+          "target_type_name": "业务指标",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": []
+    },
+    "5": {
+      "id": 5,
+      "object_type_code": "scenario",
+      "object_type_name": "业务场景",
+      "object_type_color": "#7c3aed",
+      "name": "门店巡检 Copilot",
+      "short_description": "辅助店长完成标准化巡检与整改",
+      "full_description": "识别陈列、卫生和设备异常，生成整改任务并追踪闭环。",
+      "status": "published",
+      "ai_confidence": 92.0,
+      "tags": [
+        "门店运营",
+        "巡检"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 5,
+          "relation_type": "applies_to",
+          "label": "适用于",
+          "target_id": 1,
+          "target_name": "大型连锁商超",
+          "target_type": "industry",
+          "target_type_name": "零售业态",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 10,
+          "relation_type": "serves",
+          "label": "服务于",
+          "target_id": 7,
+          "target_name": "门店店长",
+          "target_type": "persona",
+          "target_type_name": "用户角色",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 13,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 11,
+          "target_name": "巡检问题整改闭环慢",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 16,
+          "relation_type": "depends_on",
+          "label": "依赖",
+          "target_id": 14,
+          "target_name": "视觉巡检识别",
+          "target_type": "capability",
+          "target_type_name": "能力模块",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 23,
+          "relation_type": "measured_by",
+          "label": "衡量指标",
+          "target_id": 19,
+          "target_name": "平均整改周期",
+          "target_type": "kpi",
+          "target_type_name": "业务指标",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": []
+    },
+    "6": {
+      "id": 6,
+      "object_type_code": "persona",
+      "object_type_name": "用户角色",
+      "object_type_color": "#2563eb",
+      "name": "营销运营经理",
+      "short_description": "负责活动策略、资源配置与复盘",
+      "full_description": "关注活动触达、执行一致性和销售转化。",
+      "status": "published",
+      "ai_confidence": 95.0,
+      "tags": [
+        "总部",
+        "营销"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 6,
+          "relation_type": "serves",
+          "label": "使用场景",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "object_type_code": "persona",
+      "object_type_name": "用户角色",
+      "object_type_color": "#2563eb",
+      "name": "门店店长",
+      "short_description": "负责单店经营和现场执行",
+      "full_description": "需要快速理解总部任务并协调员工完成执行。",
+      "status": "published",
+      "ai_confidence": 97.0,
+      "tags": [
+        "门店",
+        "管理"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 7,
+          "relation_type": "serves",
+          "label": "使用场景",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 9,
+          "relation_type": "serves",
+          "label": "使用场景",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 10,
+          "relation_type": "serves",
+          "label": "使用场景",
+          "source_id": 5,
+          "source_name": "门店巡检 Copilot",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "object_type_code": "persona",
+      "object_type_name": "用户角色",
+      "object_type_color": "#2563eb",
+      "name": "供应链计划员",
+      "short_description": "负责需求预测、库存和补货计划",
+      "full_description": "需要在服务水平与库存成本之间取得平衡。",
+      "status": "reviewed",
+      "ai_confidence": 90.0,
+      "tags": [
+        "供应链",
+        "计划"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 8,
+          "relation_type": "serves",
+          "label": "使用场景",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "9": {
+      "id": 9,
+      "object_type_code": "pain_point",
+      "object_type_name": "业务痛点",
+      "object_type_color": "#dc2626",
+      "name": "跨区域活动执行不一致",
+      "short_description": "不同门店对活动标准理解和执行存在偏差",
+      "full_description": "总部难以及时发现执行偏差，影响品牌体验和活动效果。",
+      "status": "published",
+      "ai_confidence": 94.0,
+      "tags": [
+        "执行",
+        "一致性"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 11,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 24,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 12,
+          "source_name": "活动任务编排引擎",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "10": {
+      "id": 10,
+      "object_type_code": "pain_point",
+      "object_type_name": "业务痛点",
+      "object_type_color": "#dc2626",
+      "name": "畅销品缺货与库存积压并存",
+      "short_description": "人工补货难以响应需求波动",
+      "full_description": "静态规则无法充分利用实时销售和节假日变化。",
+      "status": "published",
+      "ai_confidence": 96.0,
+      "tags": [
+        "库存",
+        "预测"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 12,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 25,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 13,
+          "source_name": "需求预测与补货推荐",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "object_type_code": "pain_point",
+      "object_type_name": "业务痛点",
+      "object_type_color": "#dc2626",
+      "name": "巡检问题整改闭环慢",
+      "short_description": "问题发现、派单和复核分散在多个渠道",
+      "full_description": "缺少统一记录和责任追踪，整改周期不可控。",
+      "status": "reviewed",
+      "ai_confidence": 89.0,
+      "tags": [
+        "巡检",
+        "整改"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 13,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 5,
+          "source_name": "门店巡检 Copilot",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 26,
+          "relation_type": "solves",
+          "label": "被解决于",
+          "source_id": 14,
+          "source_name": "视觉巡检识别",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "object_type_code": "capability",
+      "object_type_name": "能力模块",
+      "object_type_color": "#059669",
+      "name": "活动任务编排引擎",
+      "short_description": "把营销方案转换为可执行门店任务",
+      "full_description": "支持任务模板、门店分群、截止时间和执行证据采集。",
+      "status": "published",
+      "ai_confidence": 93.0,
+      "tags": [
+        "工作流",
+        "任务"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 17,
+          "relation_type": "powered_by",
+          "label": "由数据驱动",
+          "target_id": 15,
+          "target_name": "门店与商品主数据",
+          "target_type": "data_asset",
+          "target_type_name": "数据资产",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 24,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 9,
+          "target_name": "跨区域活动执行不一致",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": [
+        {
+          "relation_id": 14,
+          "relation_type": "depends_on",
+          "label": "支撑",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "13": {
+      "id": 13,
+      "object_type_code": "capability",
+      "object_type_name": "能力模块",
+      "object_type_color": "#059669",
+      "name": "需求预测与补货推荐",
+      "short_description": "生成 SKU×门店粒度的需求预测和建议",
+      "full_description": "融合历史销量、天气、节假日与促销计划进行预测。",
+      "status": "published",
+      "ai_confidence": 95.0,
+      "tags": [
+        "预测",
+        "推荐"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 18,
+          "relation_type": "powered_by",
+          "label": "由数据驱动",
+          "target_id": 15,
+          "target_name": "门店与商品主数据",
+          "target_type": "data_asset",
+          "target_type_name": "数据资产",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 19,
+          "relation_type": "powered_by",
+          "label": "由数据驱动",
+          "target_id": 16,
+          "target_name": "销售库存事件流",
+          "target_type": "data_asset",
+          "target_type_name": "数据资产",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 25,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 10,
+          "target_name": "畅销品缺货与库存积压并存",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": [
+        {
+          "relation_id": 15,
+          "relation_type": "depends_on",
+          "label": "支撑",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "14": {
+      "id": 14,
+      "object_type_code": "capability",
+      "object_type_name": "能力模块",
+      "object_type_color": "#059669",
+      "name": "视觉巡检识别",
+      "short_description": "从门店照片识别陈列和运营异常",
+      "full_description": "根据巡检标准识别缺货、错位和卫生问题。",
+      "status": "reviewed",
+      "ai_confidence": 88.0,
+      "tags": [
+        "视觉AI",
+        "巡检"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [
+        {
+          "relation_id": 20,
+          "relation_type": "powered_by",
+          "label": "由数据驱动",
+          "target_id": 15,
+          "target_name": "门店与商品主数据",
+          "target_type": "data_asset",
+          "target_type_name": "数据资产",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 26,
+          "relation_type": "solves",
+          "label": "解决",
+          "target_id": 11,
+          "target_name": "巡检问题整改闭环慢",
+          "target_type": "pain_point",
+          "target_type_name": "业务痛点",
+          "is_schema_valid": true
+        }
+      ],
+      "reverse_relations": [
+        {
+          "relation_id": 16,
+          "relation_type": "depends_on",
+          "label": "支撑",
+          "source_id": 5,
+          "source_name": "门店巡检 Copilot",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "15": {
+      "id": 15,
+      "object_type_code": "data_asset",
+      "object_type_name": "数据资产",
+      "object_type_color": "#0891b2",
+      "name": "门店与商品主数据",
+      "short_description": "统一门店、SKU、品类和组织层级",
+      "full_description": "作为场景编排、指标计算和权限控制的基础数据。",
+      "status": "published",
+      "ai_confidence": 98.0,
+      "tags": [
+        "主数据",
+        "SKU"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 17,
+          "relation_type": "powered_by",
+          "label": "驱动",
+          "source_id": 12,
+          "source_name": "活动任务编排引擎",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 18,
+          "relation_type": "powered_by",
+          "label": "驱动",
+          "source_id": 13,
+          "source_name": "需求预测与补货推荐",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        },
+        {
+          "relation_id": 20,
+          "relation_type": "powered_by",
+          "label": "驱动",
+          "source_id": 14,
+          "source_name": "视觉巡检识别",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "object_type_code": "data_asset",
+      "object_type_name": "数据资产",
+      "object_type_color": "#0891b2",
+      "name": "销售库存事件流",
+      "short_description": "沉淀 POS 销售、库存变化和到货记录",
+      "full_description": "提供近实时业务事件，支持预测、预警与效果评估。",
+      "status": "published",
+      "ai_confidence": 96.0,
+      "tags": [
+        "POS",
+        "库存"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 19,
+          "relation_type": "powered_by",
+          "label": "驱动",
+          "source_id": 13,
+          "source_name": "需求预测与补货推荐",
+          "source_type": "capability",
+          "source_type_name": "能力模块",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "17": {
+      "id": 17,
+      "object_type_code": "kpi",
+      "object_type_name": "业务指标",
+      "object_type_color": "#16a34a",
+      "name": "活动执行达标率",
+      "short_description": "按时且符合标准的门店任务占比",
+      "full_description": "达标门店任务数 ÷ 应执行门店任务数。",
+      "status": "published",
+      "ai_confidence": 99.0,
+      "tags": [
+        "执行",
+        "KPI"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 21,
+          "relation_type": "measured_by",
+          "label": "衡量",
+          "source_id": 3,
+          "source_name": "促销活动智能运营",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "18": {
+      "id": 18,
+      "object_type_code": "kpi",
+      "object_type_name": "业务指标",
+      "object_type_color": "#16a34a",
+      "name": "缺货率",
+      "short_description": "缺货 SKU 数占在售 SKU 数的比例",
+      "full_description": "用于衡量商品可得性和补货策略效果。",
+      "status": "published",
+      "ai_confidence": 99.0,
+      "tags": [
+        "库存",
+        "KPI"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 22,
+          "relation_type": "measured_by",
+          "label": "衡量",
+          "source_id": 4,
+          "source_name": "智能补货与缺货预警",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    },
+    "19": {
+      "id": 19,
+      "object_type_code": "kpi",
+      "object_type_name": "业务指标",
+      "object_type_color": "#16a34a",
+      "name": "平均整改周期",
+      "short_description": "巡检问题从发现到关闭的平均时长",
+      "full_description": "用于衡量问题闭环效率和门店执行力。",
+      "status": "reviewed",
+      "ai_confidence": 97.0,
+      "tags": [
+        "巡检",
+        "KPI"
+      ],
+      "attachment_filename": null,
+      "attachment_path": null,
+      "external_link": null,
+      "kpi_formula": null,
+      "created_by": "demo",
+      "created_at": null,
+      "updated_at": null,
+      "properties": [],
+      "forward_relations": [],
+      "reverse_relations": [
+        {
+          "relation_id": 23,
+          "relation_type": "measured_by",
+          "label": "衡量",
+          "source_id": 5,
+          "source_name": "门店巡检 Copilot",
+          "source_type": "scenario",
+          "source_type_name": "业务场景",
+          "is_schema_valid": true
+        }
+      ]
+    }
+  },
+  "relationDetails": {
+    "1": {
+      "id": 1,
+      "relation_type": "applies_to",
+      "name_zh": "适用于",
+      "reverse_name_zh": "包含场景",
+      "color": "#6366f1",
+      "line_style": "solid",
+      "remark": "连锁商超核心营销场景",
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 1,
+        "name": "大型连锁商超",
+        "type_code": "industry",
+        "type_name": "零售业态"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "2": {
+      "id": 2,
+      "relation_type": "applies_to",
+      "name_zh": "适用于",
+      "reverse_name_zh": "包含场景",
+      "color": "#6366f1",
+      "line_style": "solid",
+      "remark": "便利店同样适用",
+      "weight": 0.8,
+      "status": "active",
+      "ai_confidence": 92.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 2,
+        "name": "便利店网络",
+        "type_code": "industry",
+        "type_name": "零售业态"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "3": {
+      "id": 3,
+      "relation_type": "applies_to",
+      "name_zh": "适用于",
+      "reverse_name_zh": "包含场景",
+      "color": "#6366f1",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 97.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 1,
+        "name": "大型连锁商超",
+        "type_code": "industry",
+        "type_name": "零售业态"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "4": {
+      "id": 4,
+      "relation_type": "applies_to",
+      "name_zh": "适用于",
+      "reverse_name_zh": "包含场景",
+      "color": "#6366f1",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 97.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 2,
+        "name": "便利店网络",
+        "type_code": "industry",
+        "type_name": "零售业态"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "5": {
+      "id": 5,
+      "relation_type": "applies_to",
+      "name_zh": "适用于",
+      "reverse_name_zh": "包含场景",
+      "color": "#6366f1",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 95.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 5,
+        "name": "门店巡检 Copilot",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 1,
+        "name": "大型连锁商超",
+        "type_code": "industry",
+        "type_name": "零售业态"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "6": {
+      "id": 6,
+      "relation_type": "serves",
+      "name_zh": "服务于",
+      "reverse_name_zh": "使用场景",
+      "color": "#2563eb",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 6,
+        "name": "营销运营经理",
+        "type_code": "persona",
+        "type_name": "用户角色"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "7": {
+      "id": 7,
+      "relation_type": "serves",
+      "name_zh": "服务于",
+      "reverse_name_zh": "使用场景",
+      "color": "#2563eb",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 96.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 7,
+        "name": "门店店长",
+        "type_code": "persona",
+        "type_name": "用户角色"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "8": {
+      "id": 8,
+      "relation_type": "serves",
+      "name_zh": "服务于",
+      "reverse_name_zh": "使用场景",
+      "color": "#2563eb",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 8,
+        "name": "供应链计划员",
+        "type_code": "persona",
+        "type_name": "用户角色"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "9": {
+      "id": 9,
+      "relation_type": "serves",
+      "name_zh": "服务于",
+      "reverse_name_zh": "使用场景",
+      "color": "#2563eb",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 0.8,
+      "status": "active",
+      "ai_confidence": 90.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 7,
+        "name": "门店店长",
+        "type_code": "persona",
+        "type_name": "用户角色"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "10": {
+      "id": 10,
+      "relation_type": "serves",
+      "name_zh": "服务于",
+      "reverse_name_zh": "使用场景",
+      "color": "#2563eb",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 5,
+        "name": "门店巡检 Copilot",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 7,
+        "name": "门店店长",
+        "type_code": "persona",
+        "type_name": "用户角色"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "11": {
+      "id": 11,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 9,
+        "name": "跨区域活动执行不一致",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "12": {
+      "id": 12,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 10,
+        "name": "畅销品缺货与库存积压并存",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "13": {
+      "id": 13,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 5,
+        "name": "门店巡检 Copilot",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 11,
+        "name": "巡检问题整改闭环慢",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "14": {
+      "id": 14,
+      "relation_type": "depends_on",
+      "name_zh": "依赖",
+      "reverse_name_zh": "支撑",
+      "color": "#059669",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 12,
+        "name": "活动任务编排引擎",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "15": {
+      "id": 15,
+      "relation_type": "depends_on",
+      "name_zh": "依赖",
+      "reverse_name_zh": "支撑",
+      "color": "#059669",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 13,
+        "name": "需求预测与补货推荐",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "16": {
+      "id": 16,
+      "relation_type": "depends_on",
+      "name_zh": "依赖",
+      "reverse_name_zh": "支撑",
+      "color": "#059669",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 97.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 5,
+        "name": "门店巡检 Copilot",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 14,
+        "name": "视觉巡检识别",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "17": {
+      "id": 17,
+      "relation_type": "powered_by",
+      "name_zh": "由数据驱动",
+      "reverse_name_zh": "驱动",
+      "color": "#0891b2",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 0.9,
+      "status": "active",
+      "ai_confidence": 94.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 12,
+        "name": "活动任务编排引擎",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 15,
+        "name": "门店与商品主数据",
+        "type_code": "data_asset",
+        "type_name": "数据资产"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "18": {
+      "id": 18,
+      "relation_type": "powered_by",
+      "name_zh": "由数据驱动",
+      "reverse_name_zh": "驱动",
+      "color": "#0891b2",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 98.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 13,
+        "name": "需求预测与补货推荐",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 15,
+        "name": "门店与商品主数据",
+        "type_code": "data_asset",
+        "type_name": "数据资产"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "19": {
+      "id": 19,
+      "relation_type": "powered_by",
+      "name_zh": "由数据驱动",
+      "reverse_name_zh": "驱动",
+      "color": "#0891b2",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 13,
+        "name": "需求预测与补货推荐",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 16,
+        "name": "销售库存事件流",
+        "type_code": "data_asset",
+        "type_name": "数据资产"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "20": {
+      "id": 20,
+      "relation_type": "powered_by",
+      "name_zh": "由数据驱动",
+      "reverse_name_zh": "驱动",
+      "color": "#0891b2",
+      "line_style": "dashed",
+      "remark": null,
+      "weight": 0.8,
+      "status": "active",
+      "ai_confidence": 91.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 14,
+        "name": "视觉巡检识别",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 15,
+        "name": "门店与商品主数据",
+        "type_code": "data_asset",
+        "type_name": "数据资产"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "21": {
+      "id": 21,
+      "relation_type": "measured_by",
+      "name_zh": "衡量指标",
+      "reverse_name_zh": "衡量",
+      "color": "#16a34a",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 3,
+        "name": "促销活动智能运营",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 17,
+        "name": "活动执行达标率",
+        "type_code": "kpi",
+        "type_name": "业务指标"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "22": {
+      "id": 22,
+      "relation_type": "measured_by",
+      "name_zh": "衡量指标",
+      "reverse_name_zh": "衡量",
+      "color": "#16a34a",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 4,
+        "name": "智能补货与缺货预警",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 18,
+        "name": "缺货率",
+        "type_code": "kpi",
+        "type_name": "业务指标"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "23": {
+      "id": 23,
+      "relation_type": "measured_by",
+      "name_zh": "衡量指标",
+      "reverse_name_zh": "衡量",
+      "color": "#16a34a",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 99.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 5,
+        "name": "门店巡检 Copilot",
+        "type_code": "scenario",
+        "type_name": "业务场景"
+      },
+      "to_object": {
+        "id": 19,
+        "name": "平均整改周期",
+        "type_code": "kpi",
+        "type_name": "业务指标"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "24": {
+      "id": 24,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 0.9,
+      "status": "active",
+      "ai_confidence": 94.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 12,
+        "name": "活动任务编排引擎",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 9,
+        "name": "跨区域活动执行不一致",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "25": {
+      "id": 25,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 97.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 13,
+        "name": "需求预测与补货推荐",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 10,
+        "name": "畅销品缺货与库存积压并存",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    },
+    "26": {
+      "id": 26,
+      "relation_type": "solves",
+      "name_zh": "解决",
+      "reverse_name_zh": "被解决于",
+      "color": "#dc2626",
+      "line_style": "solid",
+      "remark": null,
+      "weight": 1.0,
+      "status": "active",
+      "ai_confidence": 96.0,
+      "is_schema_valid": true,
+      "from_object": {
+        "id": 14,
+        "name": "视觉巡检识别",
+        "type_code": "capability",
+        "type_name": "能力模块"
+      },
+      "to_object": {
+        "id": 11,
+        "name": "巡检问题整改闭环慢",
+        "type_code": "pain_point",
+        "type_name": "业务痛点"
+      },
+      "created_at": null,
+      "created_by": "demo"
+    }
+  }
+}

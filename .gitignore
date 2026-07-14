@@ -18,6 +18,7 @@ yarn-error.log*
 
 # Vite build output
 dist/
+*.tsbuildinfo
 
 # Local static build / runtime artifacts
 /static/
