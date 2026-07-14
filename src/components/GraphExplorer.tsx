@@ -11,7 +11,7 @@ import {
   GraphNode, GraphEdge, GraphData, GraphStats, RelationDetail, OntologyObjectDetail,
   RelationTypeConfig,
   fetchGraphOverview, fetchSubgraph, fetchFilteredGraph, fetchGraphStats,
-  fetchRelationDetail, fetchOntologyObjectDetail, fetchRelationTypes,
+  fetchRelationDetail, fetchOntologyObjectDetail, fetchRelationTypes, getGraphDataSource,
 } from '../services/api';
 
 // ============================================================
@@ -156,6 +156,7 @@ const GraphExplorer: React.FC<GraphExplorerProps> = () => {
   const [relationTypes, setRelationTypes] = useState<RelationTypeConfig[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [dataSource, setDataSource] = useState<'live' | 'demo'>('live');
 
   // 布局状态
   const [positions, setPositions] = useState<Map<string, { x: number; y: number }>>(new Map());
@@ -202,6 +203,7 @@ const GraphExplorer: React.FC<GraphExplorerProps> = () => {
       setGraphData(gd);
       setStats(st);
       setRelationTypes(rt);
+      setDataSource(getGraphDataSource());
       setLoading(false);
     }).catch(err => {
       setError(err.message);
@@ -428,6 +430,11 @@ const GraphExplorer: React.FC<GraphExplorerProps> = () => {
             </div>
             {graphData && (
               <div className="flex items-center gap-2 text-xs text-gray-500">
+                <span className={`rounded-full px-2 py-0.5 font-medium ${
+                  dataSource === 'demo' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'
+                }`}>
+                  {dataSource === 'demo' ? '演示数据' : '实时数据'}
+                </span>
                 <span className="bg-brand-50 text-brand-600 rounded-full px-2 py-0.5 font-medium">
                   {graphData.meta.total_nodes} 节点
                 </span>

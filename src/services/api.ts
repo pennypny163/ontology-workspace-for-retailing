@@ -87,7 +87,7 @@ export interface AssetSummary {
 // API 基础配置
 // ============================================================
 
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
 async function fetchJSON<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -487,7 +487,7 @@ export interface PropertySchema {
 
 /** 获取所有关系类型 */
 export async function fetchRelationTypes(): Promise<RelationTypeConfig[]> {
-  return fetchJSON<RelationTypeConfig[]>(`${API_BASE}/semantic/relation-types`);
+  return fetchGraphJSON(`${API_BASE}/semantic/relation-types`, snapshot => snapshot.relationTypes);
 }
 
 /** 获取 Schema 规则 */
@@ -618,9 +618,77 @@ export interface OntologyObjectDetail {
   }[];
 }
 
+type GraphDataSource = 'live' | 'demo';
+
+interface StaticGraphSnapshot {
+  graph: GraphData;
+  stats: GraphStats;
+  relationTypes: RelationTypeConfig[];
+  objectDetails: Record<string, OntologyObjectDetail>;
+  relationDetails: Record<string, RelationDetail>;
+}
+
+let graphDataSource: GraphDataSource = 'live';
+let staticSnapshotPromise: Promise<StaticGraphSnapshot> | null = null;
+
+export function getGraphDataSource(): GraphDataSource {
+  return graphDataSource;
+}
+
+function loadStaticSnapshot(): Promise<StaticGraphSnapshot> {
+  if (!staticSnapshotPromise) {
+    const url = `${import.meta.env.BASE_URL}demo-data/graph-snapshot.json`;
+    staticSnapshotPromise = fetchJSON<StaticGraphSnapshot>(url);
+  }
+  return staticSnapshotPromise;
+}
+
+async function fetchGraphJSON<T>(url: string, fallback: (snapshot: StaticGraphSnapshot) => T): Promise<T> {
+  try {
+    const result = await fetchJSON<T>(url);
+    graphDataSource = 'live';
+    return result;
+  } catch (apiError) {
+    try {
+      const snapshot = await loadStaticSnapshot();
+      graphDataSource = 'demo';
+      return fallback(snapshot);
+    } catch {
+      throw apiError;
+    }
+  }
+}
+
+function graphSubset(snapshot: StaticGraphSnapshot, nodeIds: Set<string>, relationType?: string): GraphData {
+  const nodes = snapshot.graph.nodes.filter(node => nodeIds.has(node.id));
+  const edges = snapshot.graph.edges.filter(edge =>
+    nodeIds.has(edge.source) && nodeIds.has(edge.target) && (!relationType || edge.relation_type === relationType)
+  );
+  return { nodes, edges, meta: { total_nodes: nodes.length, total_edges: edges.length } };
+}
+
 /** 获取子图（一跳邻居） */
 export async function fetchSubgraph(objectId: number, depth: number = 1): Promise<GraphData> {
-  return fetchJSON<GraphData>(`${API_BASE}/graph/subgraph?object_id=${objectId}&depth=${depth}`);
+  return fetchGraphJSON(`${API_BASE}/graph/subgraph?object_id=${objectId}&depth=${depth}`, snapshot => {
+    const visited = new Set<string>();
+    let frontier = new Set([`obj-${objectId}`]);
+    for (let level = 0; level < depth; level += 1) {
+      const next = new Set<string>();
+      frontier.forEach(id => {
+        visited.add(id);
+        snapshot.graph.edges.forEach(edge => {
+          if (edge.source === id) next.add(edge.target);
+          if (edge.target === id) next.add(edge.source);
+        });
+      });
+      frontier = new Set([...next].filter(id => !visited.has(id)));
+    }
+    frontier.forEach(id => visited.add(id));
+    const result = graphSubset(snapshot, visited);
+    result.meta.center_object_id = objectId;
+    result.meta.depth = depth;
+    return result;
+  });
 }
 
 /** 按条件筛选图谱 */
@@ -634,25 +702,53 @@ export async function fetchFilteredGraph(params: {
 }): Promise<GraphData> {
   const p = new URLSearchParams();
   Object.entries(params).forEach(([k, v]) => { if (v) p.set(k, String(v)); });
-  return fetchJSON<GraphData>(`${API_BASE}/graph/filter?${p}`);
+  return fetchGraphJSON(`${API_BASE}/graph/filter?${p}`, snapshot => {
+    const keyword = params.keyword?.toLocaleLowerCase();
+    const matches = snapshot.graph.nodes.filter(node =>
+      (!params.object_type_code || node.type === params.object_type_code) &&
+      (!params.status || node.status === params.status) &&
+      (!params.tag || node.tags.includes(params.tag)) &&
+      (!keyword || node.label.toLocaleLowerCase().includes(keyword) || node.short_description?.toLocaleLowerCase().includes(keyword))
+    ).slice(0, params.limit || 50);
+    const result = graphSubset(snapshot, new Set(matches.map(node => node.id)), params.relation_type);
+    result.meta.filters_applied = {
+      object_type_code: params.object_type_code || null,
+      status: params.status || null,
+      relation_type: params.relation_type || null,
+      tag: params.tag || null,
+      keyword: params.keyword || null,
+    };
+    return result;
+  });
 }
 
 /** 获取图谱总览 */
 export async function fetchGraphOverview(limit: number = 80): Promise<GraphData> {
-  return fetchJSON<GraphData>(`${API_BASE}/graph/overview?limit=${limit}`);
+  return fetchGraphJSON(`${API_BASE}/graph/overview?limit=${limit}`, snapshot => {
+    const nodes = snapshot.graph.nodes.slice(0, limit);
+    return graphSubset(snapshot, new Set(nodes.map(node => node.id)));
+  });
 }
 
 /** 获取图谱统计 */
 export async function fetchGraphStats(): Promise<GraphStats> {
-  return fetchJSON<GraphStats>(`${API_BASE}/graph/stats`);
+  return fetchGraphJSON(`${API_BASE}/graph/stats`, snapshot => snapshot.stats);
 }
 
 /** 获取关系详情 */
 export async function fetchRelationDetail(relationId: number): Promise<RelationDetail> {
-  return fetchJSON<RelationDetail>(`${API_BASE}/graph/relation-detail/${relationId}`);
+  return fetchGraphJSON(`${API_BASE}/graph/relation-detail/${relationId}`, snapshot => {
+    const detail = snapshot.relationDetails[String(relationId)];
+    if (!detail) throw new Error('演示数据中不存在该关系');
+    return detail;
+  });
 }
 
 /** 获取增强版对象详情（Graph 面板用） */
 export async function fetchOntologyObjectDetail(objectId: number): Promise<OntologyObjectDetail> {
-  return fetchJSON<OntologyObjectDetail>(`${API_BASE}/ontology/objects/${objectId}`);
+  return fetchGraphJSON(`${API_BASE}/ontology/objects/${objectId}`, snapshot => {
+    const detail = snapshot.objectDetails[String(objectId)];
+    if (!detail) throw new Error('演示数据中不存在该资产');
+    return detail;
+  });
 }

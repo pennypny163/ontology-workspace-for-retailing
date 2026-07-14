@@ -1,0 +1,66 @@
+-- Rich, deterministic portfolio data used only when ontology.db has no records.
+INSERT INTO asset_types (id, code, name, description, icon_name, color, display_order, is_active) VALUES
+  (1, 'industry', '零售业态', '客户所属零售业态', 'Building2', '#4f46e5', 1, 1),
+  (2, 'scenario', '业务场景', '可落地的零售业务场景', 'ShoppingCart', '#7c3aed', 2, 1),
+  (3, 'persona', '用户角色', '场景中的关键业务角色', 'Users', '#2563eb', 3, 1),
+  (4, 'pain_point', '业务痛点', '阻碍业务目标的问题', 'AlertTriangle', '#dc2626', 4, 1),
+  (5, 'capability', '能力模块', '解决问题所需的产品能力', 'Cpu', '#059669', 5, 1),
+  (6, 'data_asset', '数据资产', '支撑能力的数据与知识', 'Database', '#0891b2', 6, 1),
+  (7, 'kpi', '业务指标', '衡量方案价值的指标', 'BarChart3', '#16a34a', 7, 1);
+
+INSERT INTO relation_types (id, code, name_zh, name_en, reverse_name_zh, description, is_directed, color, line_style, display_order, is_active) VALUES
+  (1, 'applies_to', '适用于', 'applies_to', '包含场景', '场景适用的零售业态', 1, '#6366f1', 'solid', 1, 1),
+  (2, 'serves', '服务于', 'serves', '使用场景', '场景服务的角色', 1, '#2563eb', 'solid', 2, 1),
+  (3, 'solves', '解决', 'solves', '被解决于', '场景或能力解决的痛点', 1, '#dc2626', 'solid', 3, 1),
+  (4, 'depends_on', '依赖', 'depends_on', '支撑', '场景依赖的能力或数据', 1, '#059669', 'dashed', 4, 1),
+  (5, 'powered_by', '由数据驱动', 'powered_by', '驱动', '能力所依赖的数据资产', 1, '#0891b2', 'dashed', 5, 1),
+  (6, 'measured_by', '衡量指标', 'measured_by', '衡量', '场景对应的业务指标', 1, '#16a34a', 'solid', 6, 1);
+
+INSERT INTO ontology_objects (id, object_type_code, name, short_description, full_description, status, ai_confidence, tags_json, created_by, is_deleted) VALUES
+  (1, 'industry', '大型连锁商超', '覆盖多区域、多门店的综合零售集团', '具有总部—区域—门店多层组织结构，需要统一运营标准与数据口径。', 'published', 96, '["连锁零售","多门店"]', 'demo', 0),
+  (2, 'industry', '便利店网络', '高频、小店型、密集网点的便利零售', '强调补货速度、单店效率和标准化执行。', 'reviewed', 91, '["便利店","高频消费"]', 'demo', 0),
+  (3, 'scenario', '促销活动智能运营', '从活动策划到门店执行的闭环管理', '通过任务下发、执行追踪和效果复盘提升跨区域促销一致性。', 'published', 94, '["营销","促销"]', 'demo', 0),
+  (4, 'scenario', '智能补货与缺货预警', '预测需求并生成门店补货建议', '结合销售、库存和节假日信息减少缺货与积压。', 'published', 93, '["供应链","补货"]', 'demo', 0),
+  (5, 'scenario', '门店巡检 Copilot', '辅助店长完成标准化巡检与整改', '识别陈列、卫生和设备异常，生成整改任务并追踪闭环。', 'published', 92, '["门店运营","巡检"]', 'demo', 0),
+  (6, 'persona', '营销运营经理', '负责活动策略、资源配置与复盘', '关注活动触达、执行一致性和销售转化。', 'published', 95, '["总部","营销"]', 'demo', 0),
+  (7, 'persona', '门店店长', '负责单店经营和现场执行', '需要快速理解总部任务并协调员工完成执行。', 'published', 97, '["门店","管理"]', 'demo', 0),
+  (8, 'persona', '供应链计划员', '负责需求预测、库存和补货计划', '需要在服务水平与库存成本之间取得平衡。', 'reviewed', 90, '["供应链","计划"]', 'demo', 0),
+  (9, 'pain_point', '跨区域活动执行不一致', '不同门店对活动标准理解和执行存在偏差', '总部难以及时发现执行偏差，影响品牌体验和活动效果。', 'published', 94, '["执行","一致性"]', 'demo', 0),
+  (10, 'pain_point', '畅销品缺货与库存积压并存', '人工补货难以响应需求波动', '静态规则无法充分利用实时销售和节假日变化。', 'published', 96, '["库存","预测"]', 'demo', 0),
+  (11, 'pain_point', '巡检问题整改闭环慢', '问题发现、派单和复核分散在多个渠道', '缺少统一记录和责任追踪，整改周期不可控。', 'reviewed', 89, '["巡检","整改"]', 'demo', 0),
+  (12, 'capability', '活动任务编排引擎', '把营销方案转换为可执行门店任务', '支持任务模板、门店分群、截止时间和执行证据采集。', 'published', 93, '["工作流","任务"]', 'demo', 0),
+  (13, 'capability', '需求预测与补货推荐', '生成 SKU×门店粒度的需求预测和建议', '融合历史销量、天气、节假日与促销计划进行预测。', 'published', 95, '["预测","推荐"]', 'demo', 0),
+  (14, 'capability', '视觉巡检识别', '从门店照片识别陈列和运营异常', '根据巡检标准识别缺货、错位和卫生问题。', 'reviewed', 88, '["视觉AI","巡检"]', 'demo', 0),
+  (15, 'data_asset', '门店与商品主数据', '统一门店、SKU、品类和组织层级', '作为场景编排、指标计算和权限控制的基础数据。', 'published', 98, '["主数据","SKU"]', 'demo', 0),
+  (16, 'data_asset', '销售库存事件流', '沉淀 POS 销售、库存变化和到货记录', '提供近实时业务事件，支持预测、预警与效果评估。', 'published', 96, '["POS","库存"]', 'demo', 0),
+  (17, 'kpi', '活动执行达标率', '按时且符合标准的门店任务占比', '达标门店任务数 ÷ 应执行门店任务数。', 'published', 99, '["执行","KPI"]', 'demo', 0),
+  (18, 'kpi', '缺货率', '缺货 SKU 数占在售 SKU 数的比例', '用于衡量商品可得性和补货策略效果。', 'published', 99, '["库存","KPI"]', 'demo', 0),
+  (19, 'kpi', '平均整改周期', '巡检问题从发现到关闭的平均时长', '用于衡量问题闭环效率和门店执行力。', 'reviewed', 97, '["巡检","KPI"]', 'demo', 0);
+
+INSERT INTO ontology_relations (id, from_object_id, relation_type, to_object_id, remark, status, ai_confidence, weight, created_by, is_deleted) VALUES
+  (1, 3, 'applies_to', 1, '连锁商超核心营销场景', 'active', 98, 1, 'demo', 0),
+  (2, 3, 'applies_to', 2, '便利店同样适用', 'active', 92, 0.8, 'demo', 0),
+  (3, 4, 'applies_to', 1, NULL, 'active', 97, 1, 'demo', 0),
+  (4, 4, 'applies_to', 2, NULL, 'active', 97, 1, 'demo', 0),
+  (5, 5, 'applies_to', 1, NULL, 'active', 95, 1, 'demo', 0),
+  (6, 3, 'serves', 6, NULL, 'active', 98, 1, 'demo', 0),
+  (7, 3, 'serves', 7, NULL, 'active', 96, 1, 'demo', 0),
+  (8, 4, 'serves', 8, NULL, 'active', 98, 1, 'demo', 0),
+  (9, 4, 'serves', 7, NULL, 'active', 90, 0.8, 'demo', 0),
+  (10, 5, 'serves', 7, NULL, 'active', 99, 1, 'demo', 0),
+  (11, 3, 'solves', 9, NULL, 'active', 99, 1, 'demo', 0),
+  (12, 4, 'solves', 10, NULL, 'active', 99, 1, 'demo', 0),
+  (13, 5, 'solves', 11, NULL, 'active', 98, 1, 'demo', 0),
+  (14, 3, 'depends_on', 12, NULL, 'active', 98, 1, 'demo', 0),
+  (15, 4, 'depends_on', 13, NULL, 'active', 99, 1, 'demo', 0),
+  (16, 5, 'depends_on', 14, NULL, 'active', 97, 1, 'demo', 0),
+  (17, 12, 'powered_by', 15, NULL, 'active', 94, 0.9, 'demo', 0),
+  (18, 13, 'powered_by', 15, NULL, 'active', 98, 1, 'demo', 0),
+  (19, 13, 'powered_by', 16, NULL, 'active', 99, 1, 'demo', 0),
+  (20, 14, 'powered_by', 15, NULL, 'active', 91, 0.8, 'demo', 0),
+  (21, 3, 'measured_by', 17, NULL, 'active', 99, 1, 'demo', 0),
+  (22, 4, 'measured_by', 18, NULL, 'active', 99, 1, 'demo', 0),
+  (23, 5, 'measured_by', 19, NULL, 'active', 99, 1, 'demo', 0),
+  (24, 12, 'solves', 9, NULL, 'active', 94, 0.9, 'demo', 0),
+  (25, 13, 'solves', 10, NULL, 'active', 97, 1, 'demo', 0),
+  (26, 14, 'solves', 11, NULL, 'active', 96, 1, 'demo', 0);
