@@ -129,7 +129,13 @@ def main():
             "total_nodes": len(nodes), "total_edges": len(edges),
         }
         exported_relation_types = [{key: item.get(key) for key in ("id", "code", "name_zh", "name_en", "reverse_name_zh", "description", "is_directed", "color", "line_style", "display_order")} for item in relation_types]
-        snapshot = {"generated_from": args.database.name, "graph": {"nodes": nodes, "edges": edges, "meta": {"total_nodes": len(nodes), "total_edges": len(edges)}}, "stats": stats, "relationTypes": exported_relation_types, "objectDetails": object_details, "relationDetails": relation_details}
+        asset_type_summaries = [{
+            "id": item["id"], "code": item["code"], "name": item["name"], "description": item["description"],
+            "icon_name": item["icon_name"], "color": item["color"], "display_order": item["display_order"],
+            "record_count": type_counts[item["code"]],
+            "sample_items": [obj["name"] for obj in objects if obj["object_type_code"] == item["code"]][:3],
+        } for item in asset_types if type_counts[item["code"]]]
+        snapshot = {"generated_from": args.database.name, "assetTypes": asset_type_summaries, "graph": {"nodes": nodes, "edges": edges, "meta": {"total_nodes": len(nodes), "total_edges": len(edges)}}, "stats": stats, "relationTypes": exported_relation_types, "objectDetails": object_details, "relationDetails": relation_details}
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"Exported {len(nodes)} nodes and {len(edges)} edges to {args.output}")
