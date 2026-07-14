@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import {
   fetchAssetTypes, fetchObjectsByType,
-  AssetTypeSummary, ObjectListItem
+  AssetTypeSummary, ObjectListItem, getGraphDataSource
 } from '../services/api';
 
 // 图标映射
@@ -43,6 +43,7 @@ const AssetLibrary: React.FC<AssetLibraryProps> = ({ onAssetClick }) => {
   const [assetTypes, setAssetTypes] = useState<AssetTypeSummary[]>([]);
   const [typesLoading, setTypesLoading] = useState(true);
   const [typesError, setTypesError] = useState<string | null>(null);
+  const [dataSource, setDataSource] = useState<'live' | 'demo'>('live');
 
   // 资产列表状态
   const [objects, setObjects] = useState<ObjectListItem[]>([]);
@@ -57,6 +58,7 @@ const AssetLibrary: React.FC<AssetLibraryProps> = ({ onAssetClick }) => {
     fetchAssetTypes()
       .then(data => {
         setAssetTypes(data);
+        setDataSource(getGraphDataSource());
         setTypesLoading(false);
       })
       .catch(err => {
@@ -98,8 +100,15 @@ const AssetLibrary: React.FC<AssetLibraryProps> = ({ onAssetClick }) => {
   return (
     <section id="assets" className="mb-12">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">资产库中存储了什么？</h2>
-        <p className="text-gray-500">结构化的对象代表可复用的零售解决方案知识 —— 按类型组织，通过关系连接。数据来自真实数据库。</p>
+        <div className="flex items-center gap-3 mb-2">
+          <h2 className="text-2xl font-bold text-gray-900">资产库中存储了什么？</h2>
+          {!typesLoading && !typesError && (
+            <span className={`text-xs rounded-full px-2.5 py-1 font-medium ${dataSource === 'demo' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
+              {dataSource === 'demo' ? '演示数据' : '实时数据'}
+            </span>
+          )}
+        </div>
+        <p className="text-gray-500">结构化的对象代表可复用的零售解决方案知识 —— 按类型组织，通过关系连接。</p>
       </div>
 
       {/* 搜索 */}

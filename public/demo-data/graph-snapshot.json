@@ -1,5 +1,110 @@
 {
   "generated_from": "ontology.db",
+  "assetTypes": [
+    {
+      "id": 1,
+      "code": "industry",
+      "name": "零售业态",
+      "description": "客户所属零售业态",
+      "icon_name": "Building2",
+      "color": "#4f46e5",
+      "display_order": 1,
+      "record_count": 2,
+      "sample_items": [
+        "大型连锁商超",
+        "便利店网络"
+      ]
+    },
+    {
+      "id": 2,
+      "code": "scenario",
+      "name": "业务场景",
+      "description": "可落地的零售业务场景",
+      "icon_name": "ShoppingCart",
+      "color": "#7c3aed",
+      "display_order": 2,
+      "record_count": 3,
+      "sample_items": [
+        "促销活动智能运营",
+        "智能补货与缺货预警",
+        "门店巡检 Copilot"
+      ]
+    },
+    {
+      "id": 3,
+      "code": "persona",
+      "name": "用户角色",
+      "description": "场景中的关键业务角色",
+      "icon_name": "Users",
+      "color": "#2563eb",
+      "display_order": 3,
+      "record_count": 3,
+      "sample_items": [
+        "营销运营经理",
+        "门店店长",
+        "供应链计划员"
+      ]
+    },
+    {
+      "id": 4,
+      "code": "pain_point",
+      "name": "业务痛点",
+      "description": "阻碍业务目标的问题",
+      "icon_name": "AlertTriangle",
+      "color": "#dc2626",
+      "display_order": 4,
+      "record_count": 3,
+      "sample_items": [
+        "跨区域活动执行不一致",
+        "畅销品缺货与库存积压并存",
+        "巡检问题整改闭环慢"
+      ]
+    },
+    {
+      "id": 5,
+      "code": "capability",
+      "name": "能力模块",
+      "description": "解决问题所需的产品能力",
+      "icon_name": "Cpu",
+      "color": "#059669",
+      "display_order": 5,
+      "record_count": 3,
+      "sample_items": [
+        "活动任务编排引擎",
+        "需求预测与补货推荐",
+        "视觉巡检识别"
+      ]
+    },
+    {
+      "id": 6,
+      "code": "data_asset",
+      "name": "数据资产",
+      "description": "支撑能力的数据与知识",
+      "icon_name": "Database",
+      "color": "#0891b2",
+      "display_order": 6,
+      "record_count": 2,
+      "sample_items": [
+        "门店与商品主数据",
+        "销售库存事件流"
+      ]
+    },
+    {
+      "id": 7,
+      "code": "kpi",
+      "name": "业务指标",
+      "description": "衡量方案价值的指标",
+      "icon_name": "BarChart3",
+      "color": "#16a34a",
+      "display_order": 7,
+      "record_count": 3,
+      "sample_items": [
+        "活动执行达标率",
+        "缺货率",
+        "平均整改周期"
+      ]
+    }
+  ],
   "graph": {
     "nodes": [
       {

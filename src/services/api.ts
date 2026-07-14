@@ -103,7 +103,7 @@ async function fetchJSON<T>(url: string): Promise<T> {
 
 /** 获取所有资产类型（总览页卡片） */
 export async function fetchAssetTypes(): Promise<AssetTypeSummary[]> {
-  return fetchJSON<AssetTypeSummary[]>(`${API_BASE}/asset-types`);
+  return fetchGraphJSON(`${API_BASE}/asset-types`, snapshot => snapshot.assetTypes);
 }
 
 /** 获取某个类型下的资产列表 */
@@ -118,12 +118,42 @@ export async function fetchObjectsByType(
     page: String(page),
     page_size: String(pageSize),
   });
-  return fetchJSON<PaginatedObjects>(`${API_BASE}/asset-types/${typeCode}/objects?${params}`);
+  return fetchGraphJSON(`${API_BASE}/asset-types/${typeCode}/objects?${params}`, snapshot => {
+    const term = keyword.trim().toLocaleLowerCase();
+    const allItems = snapshot.graph.nodes
+      .filter(node => node.type === typeCode && (!term || node.label.toLocaleLowerCase().includes(term) || node.short_description?.toLocaleLowerCase().includes(term)))
+      .map(node => {
+        const detail = snapshot.objectDetails[String(node.objectId)];
+        return {
+          id: node.objectId, object_type_code: node.type, name: node.label,
+          short_description: node.short_description, status: node.status as ObjectListItem['status'],
+          ai_confidence: node.ai_confidence, tags: node.tags, created_by: detail?.created_by || null,
+          created_at: detail?.created_at || null, updated_at: detail?.updated_at || null,
+        };
+      });
+    const start = (page - 1) * pageSize;
+    return { items: allItems.slice(start, start + pageSize), total: allItems.length, page, page_size: pageSize };
+  });
 }
 
 /** 获取单个资产详情 */
 export async function fetchObjectDetail(objectId: number): Promise<ObjectDetail> {
-  return fetchJSON<ObjectDetail>(`${API_BASE}/objects/${objectId}`);
+  return fetchGraphJSON(`${API_BASE}/objects/${objectId}`, snapshot => {
+    const detail = snapshot.objectDetails[String(objectId)];
+    if (!detail) throw new Error('演示数据中不存在该资产');
+    const relations: RelationItem[] = [
+      ...detail.forward_relations.map(item => ({ relation_type: item.relation_type, relation_label_cn: item.label, related_object_id: item.target_id, related_object_type: item.target_type, related_object_type_name: item.target_type_name, related_object_name: item.target_name })),
+      ...detail.reverse_relations.map(item => ({ relation_type: item.relation_type, relation_label_cn: item.label, related_object_id: item.source_id, related_object_type: item.source_type, related_object_type_name: item.source_type_name, related_object_name: item.source_name })),
+    ];
+    return {
+      id: detail.id, object_type_code: detail.object_type_code, object_type_name: detail.object_type_name,
+      name: detail.name, short_description: detail.short_description, full_description: detail.full_description,
+      status: detail.status as ObjectDetail['status'], ai_confidence: detail.ai_confidence, tags: detail.tags,
+      attachment_filename: detail.attachment_filename, attachment_path: detail.attachment_path, attachment_size: null,
+      external_link: detail.external_link, kpi_formula: detail.kpi_formula, created_by: detail.created_by,
+      created_at: detail.created_at, updated_at: detail.updated_at, relations,
+    };
+  });
 }
 
 /** 获取资产总览统计 */
@@ -621,6 +651,7 @@ export interface OntologyObjectDetail {
 type GraphDataSource = 'live' | 'demo';
 
 interface StaticGraphSnapshot {
+  assetTypes: AssetTypeSummary[];
   graph: GraphData;
   stats: GraphStats;
   relationTypes: RelationTypeConfig[];
