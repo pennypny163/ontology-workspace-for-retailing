@@ -4,7 +4,9 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/static/',
+  base: process.env.GITHUB_ACTIONS
+    ? '/ontology-workspace-for-retailing/'
+    : '/static/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -19,7 +21,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: 'static',
+    outDir: process.env.GITHUB_ACTIONS ? 'dist' : 'static',
     emptyOutDir: true,
   },
 })
